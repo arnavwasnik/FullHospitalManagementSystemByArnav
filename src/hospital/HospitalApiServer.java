@@ -18,8 +18,12 @@ public class HospitalApiServer {
     private final HospitalManagement management = new HospitalManagement();
 
     public static void main(String[] args) throws IOException {
-        new HospitalApiServer().start(8080);
-    }
+    int port = Integer.parseInt(
+        System.getenv().getOrDefault("PORT", "8080")
+    );
+
+    new HospitalApiServer().start(port);
+}
     private void handleApiRoot(HttpExchange exchange) throws IOException {
     if (handleCors(exchange)) return;
 
