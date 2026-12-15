@@ -14,7 +14,7 @@ public class HospitalApp {
         int choice;
 
         do {
-            System.out.println("\n===== HOSPITAL APPOINTMENT SYSTEM =====");
+            System.out.println("\n       HOSPITAL APPOINTMENT SYSTEM        ");
             System.out.println("1. Patient Registration");
             System.out.println("2. View All Patients");
             System.out.println("3. Search Patient");

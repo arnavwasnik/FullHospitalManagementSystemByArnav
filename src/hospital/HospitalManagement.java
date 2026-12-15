@@ -29,23 +29,31 @@ public class HospitalManagement {
 		System.out.println("Enter Gender: ");
 		String gender = sc.nextLine();
 
-		System.out.println("Enter Mobile Number");
-		String mobile = sc.nextLine();
-		boolean validMobile = true;
+		
+System.out.println("Enter Mobile Number:");
+String mobile = sc.nextLine().trim();
 
-		for (int i = 0; i < mobile.length(); i++) {
-			if (!Character.isDigit(mobile.charAt(i))) {
-				validMobile = false;
-				break;
-			}
-		}
-		if (mobile.length() != 10 || !validMobile) {
-			System.out.println("Invalid mobile num");
-			return;
-		}
+if (!mobile.matches("[6-9][0-9]{9}")) {
+    System.out.println("Invalid mobile number. Enter a valid 10-digit Indian mobile number.");
+    return;
+}
+for (int i = 0; i < patientCount; i++) {
+    if (mobile.equals(patients[i].getMobileNumber())) {
+        System.out.println("Mobile number already registered");
+        return;
+    }
+}
 
-		System.out.println("Enter Email ID:");
-		String email = sc.nextLine();
+System.out.println("Enter Email ID:");
+String email = sc.nextLine().trim();
+
+String emailRegex = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
+
+if (!email.matches(emailRegex)) {
+    System.out.println("Invalid email address");
+    return;
+}
+
 
 		System.out.println("Enter The Address");
 		String address = sc.nextLine();

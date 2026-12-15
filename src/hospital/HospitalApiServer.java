@@ -66,6 +66,13 @@ public class HospitalApiServer {
                 String gender = body.get("gender");
                 String mobile = body.get("mobileNumber");
                 String email = body.get("email");
+                if (mobile != null) {
+    mobile = mobile.trim();
+}
+
+if (email != null) {
+    email = email.trim();
+}
                 String address = body.get("address");
                 int age = Integer.parseInt(body.getOrDefault("age", "0"));
 
@@ -77,10 +84,16 @@ public class HospitalApiServer {
                     sendError(exchange, 400, "Age must be between 1 and 100");
                     return;
                 }
-                if (mobile == null || !mobile.matches("[0-9]{10}")) {
-                    sendError(exchange, 400, "Mobile number must contain 10 digits");
+                if (mobile == null || !mobile.matches("[6-9][0-9]{9}")) {
+                    sendError(exchange, 400, "Mobile number must be a valid 10-digit Indian mobile number");
                     return;
                 }
+                String emailRegex = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
+
+if (email == null || !email.matches(emailRegex)) {
+    sendError(exchange, 400, "Invalid email address");
+    return;
+}
                 for (int i = 0; i < management.patientCount; i++) {
                     if (mobile.equals(management.patients[i].getMobileNumber())) {
                         sendError(exchange, 409, "Mobile number already registered");
@@ -154,6 +167,12 @@ public class HospitalApiServer {
                 String date = body.get("date");
                 String time = body.get("time");
                 String reason = body.getOrDefault("reason", "");
+
+                if (date == null || date.trim().isEmpty()
+        || time == null || time.trim().isEmpty()) {
+    sendError(exchange, 400, "Appointment date and time are required");
+    return;
+}
 
                 if (isSlotTaken(doctor.getDoctorId(), date, time, null)) {
                     sendError(exchange, 409, "Doctor is already booked for this slot");
